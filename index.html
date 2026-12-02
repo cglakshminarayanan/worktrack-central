@@ -1755,7 +1755,7 @@ const TC_TICK={s:`<svg class="tick" viewBox="0 0 16 11"><path d="M1.5 5.8l3.7 3.
  d:`<svg class="tick" viewBox="0 0 22 11"><path d="M1.5 5.8l3.7 3.7L14 1.5M8.5 9.2l.6.4L19 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`};
 const TC_EMO="😀 😃 😄 😁 😆 😅 😂 🤣 😊 🙂 😉 😍 🥰 😘 😎 🤩 🤔 🤨 😐 😑 😶 🙄 😏 😣 😥 😮 😯 😪 😫 😴 😌 😛 😜 🤪 😒 😓 😔 😕 🙃 🤑 😲 🙁 😖 😞 😟 😤 😢 😭 😦 😧 😨 😩 🤯 😬 😰 😱 🥵 🥶 😳 🤪 😵 😡 😠 🤬 😷 🤒 🤕 🤢 🤮 🥳 😇 🤠 🤓 🧐 👍 👎 👌 ✌️ 🤞 🤝 🙏 👏 🙌 👋 🤚 ✋ 💪 👀 🧠 ❤️ 🧡 💛 💚 💙 💜 🖤 💔 💕 💯 🔥 ✨ ⭐ 🎉 🎊 🎂 🎁 ☕ 🍵 🍕 🍔 🍎 📌 📎 📅 📊 📈 📉 💼 🏆 ✅ ❌ ⚠️ ❓ ❗ 💡 ⏰ 🕒 📞 🚀".split(" ").concat(["🇮🇳"]);
 const TC_QUICK=["👍","❤️","😂","😮","😢","🙏"];
-const TC={pend:[],sq:Promise.resolve(),act:0,convs:[],people:{},me:null,cur:null,msgs:[],more:false,members:[],reply:null,sel:null,st:{},off:"",ret:null,unread:0,q:"",sres:null,stick:true,sig:"",ts:0,tick:0,mounted:false,loading:false,prev:null,conv:null};
+const TC={pend:[],sq:Promise.resolve(),act:0,convs:[],people:{},me:null,cur:null,msgs:[],more:false,members:[],reply:null,sel:null,st:{},off:"",ret:null,unread:0,q:"",sres:null,stick:true,sig:"",ts:0,tick:0,mounted:false,loading:false,prev:null,qt:0,conv:null};
 const tcIst=d=>new Date(d).toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"});
 const tcT=d=>new Date(d).toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"numeric",minute:"2-digit"});
 const tcDL=d=>{const a=tcIst(d),n=tcIst(new Date()),y=tcIst(new Date(Date.now()-864e5));return a==n?"Today":a==y?"Yesterday":new Date(d).toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric"})};
@@ -1763,11 +1763,14 @@ const tcLink=s=>esc(s).replace(/(https?:\/\/[^\s<]+)/g,u=>`<a href="${u}" target
 async function tcApi(a,b){const r=await fn("chat",Object.assign({action:a},b||{}));if(r.error)return {error:r.error};const d=r.data;if(d&&d.drive===false)return {error:d.reason||"Google Drive is not connected yet, so Team Chat is not available.",off:1};return {d}}
 async function tcSync(){if(!wt.live)return;const r=await tcApi("sync");TC.ts=Date.now();if(r.error){TC.off=r.error;if(cur=="chat")tcPaintAll();return}
  TC.off="";const d=r.d;TC.convs=d.convs;TC.people={};d.people.forEach(p=>TC.people[p.mid]=p);TC.me=d.me;TC.ret=d.retention||null;
- const u=d.convs.reduce((a,c)=>a+c.unread,0);if(u!==TC.unread){TC.unread=u;nav()}
+ const u=d.convs.reduce((a,c)=>a+c.unread,0);if(u!==TC.unread){TC.unread=u;TC.qt=0;nav()}
  if(cur=="chat"){if(!TC.mounted)tcPaintAll();else{tcPaintTop();tcPaintList()}}}
 V.chat=()=>{if(!wt.live)return `<h1>Team Chat</h1><div class="card">Team Chat is available once your firm is signed in with Google Drive connected.</div>`;setTimeout(tcMount,0);return `<div id="tcroot" class="tc"></div>`};
-function tcMount(){if(!$id("tcroot"))return;TC.mounted=false;if(TC.cur)TC.loading=true;tcPaintAll();tcSync().then(()=>{if(TC.cur)tcLoad(true)});clearInterval(TC.timer);TC.tick=0;
- TC.timer=setInterval(()=>{if(cur!="chat"||document.hidden||!$id("tcroot")){if(cur!="chat")clearInterval(TC.timer);return}TC.tick++;if(TC.cur)tcLoad(false);if(TC.tick%3==0)tcSync();if(TC.tick%4==0&&TC.cur&&TC.conv&&(TC.conv.type!="group"))tcStatus()},5000)}
+function tcMount(){if(!$id("tcroot"))return;TC.mounted=false;if(TC.cur)TC.loading=true;tcPaintAll();tcSync().then(()=>{if(TC.cur)tcLoad(true)});clearTimeout(TC.timer);TC.tick=0;TC.qt=0;tcSched()}
+/* Chat checks for news every 5 s while things are happening, then eases off to 10 s and 20 s when nothing arrives (fewer server calls); any message, send, open or return to the tab speeds it up again. */
+function tcSched(){clearTimeout(TC.timer);TC.timer=setTimeout(tcTick,TC.qt<6?5000:TC.qt<18?10000:20000)}
+function tcTick(){if(cur!="chat"||!$id("tcroot"))return;if(document.hidden){TC.timer=setTimeout(tcTick,5000);return}TC.tick++;TC.qt++;if(TC.cur)tcLoad(false);if(TC.tick%3==0)tcSync();if(TC.tick%4==0&&TC.cur&&TC.conv&&(TC.conv.type!="group"))tcStatus();tcSched()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&cur=="chat"&&$id("tcroot")){TC.qt=0;clearTimeout(TC.timer);TC.timer=setTimeout(tcTick,300)}});
 function tcSideOn(){return cur=="chat"&&wt.live&&window.innerWidth>760}
 function tcSideSync(){const on=tcSideOn();document.body.classList.toggle("tcside",on);const nw=$id("navwrap"),sb=$id("tcsidebox");if(nw)nw.style.display=on?"none":"";if(sb){sb.style.display=on?"":"none";if(!on)sb.innerHTML=""}}
 function tcExit(){const p=TC.prev&&TC.prev!="chat"&&canSee(TC.prev)?TC.prev:"myday";go(p)}
@@ -1789,7 +1792,7 @@ function tcSearchIn(v){TC.q=v.trim();TC.sres=null;tcPaintList();clearTimeout(tcS
 async function tcPick(mid){TC.q="";const dm=TC.convs.find(c=>c.type=="dm"&&c.with&&c.with.mid==mid);if(dm){const i=$id("tcq");if(i)i.value="";return tcOpen(dm.id)}
  if(!TC.me.can.start)return toast("You do not have permission to start new chats. You can message everyone in All Employees.",1);
  const r=await tcApi("start",{type:"dm",to:[mid]});if(r.error)return toast(r.error,1);await tcSync();const i=$id("tcq");if(i)i.value="";tcOpen(r.d.id)}
-function tcOpen(id){TC.act=Date.now();TC.cur=id;TC.loading=true;TC.msgs=[];TC.more=false;TC.sig="";TC.reply=null;TC.sel=null;TC.stick=true;TC.conv=TC.convs.find(c=>c.id==id)||null;TC.q="";TC.sres=null;
+function tcOpen(id){TC.act=Date.now();TC.cur=id;TC.loading=true;TC.msgs=[];TC.more=false;TC.sig="";TC.reply=null;TC.sel=null;TC.stick=true;TC.conv=TC.convs.find(c=>c.id==id)||null;TC.q="";TC.sres=null;TC.qt=0;
  const w=document.querySelector(".tcwrap");if(w)w.classList.add("open");const i=$id("tcq");if(i)i.value="";tcPaintList();tcPaintPane();tcLoad(true);tcStatus()}
 function tcBack(){TC.cur=null;const w=document.querySelector(".tcwrap");if(w)w.classList.remove("open");tcPaintPane();tcPaintList()}
 async function tcStatus(){if(!TC.cur)return;const r=await tcApi("status");if(r.error)return;TC.st=await lqOverlay(r.d.st);tcPaintHead();tcPaintList();if($id("tcinfo"))tcInfoPaint()}
@@ -1811,7 +1814,7 @@ async function tcLoad(first){if(!TC.cur)return;const id=TC.cur,r=await tcApi("ms
  if(r.error){if(first){TC.loading=false;const m=$id("tcms");if(m)m.innerHTML=`<div class="tcem">${esc(r.error)}</div>`}return}
  TC.loading=false;
  const d=r.d,sig=JSON.stringify(d.msgs.map(m=>[m.id,m.tick,m.rx,m.del,m.poll]));TC.members=d.conv.members;TC.conv=Object.assign(TC.conv||{},d.conv);
- if(sig!=TC.sig||first){const keep=TC.older||[];TC.sig=sig;TC.msgs=keep.concat(d.msgs);TC.more=d.more;tcPaintMsgs();tcPaintHead()}}
+ if(sig!=TC.sig||first){if(!first)TC.qt=0;const keep=TC.older||[];TC.sig=sig;TC.msgs=keep.concat(d.msgs);TC.more=d.more;tcPaintMsgs();tcPaintHead()}}
 async function tcOlder(){const o=TC.msgs[0];if(!o)return;const r=await tcApi("msgs",{conv:TC.cur,before:o.at});if(r.error)return toast(r.error,1);const ids=new Set(TC.msgs.map(m=>m.id));TC.older=r.d.msgs.filter(m=>!ids.has(m.id)).concat(TC.older||[]);TC.msgs=r.d.msgs.filter(m=>!ids.has(m.id)).concat(TC.msgs);TC.more=r.d.more;const el=$id("tcms"),h=el.scrollHeight;tcPaintMsgs(true);el.scrollTop=el.scrollHeight-h}
 function tcPaintMsgs(keepPos){const el=$id("tcms");if(!el)return;const c=TC.convs.find(x=>x.id==TC.cur)||TC.conv||{};let last="",h=TC.more?`<button class="btn ghost sm tcold" onclick="tcOlder()">Load earlier messages</button>`:"";
  for(const m of TC.msgs){const d=tcIst(m.at);if(d!=last){h+=`<div class="tcdate"><span>${tcDL(m.at)}</span></div>`;last=d}h+=tcMsg(m,c)}
@@ -1841,7 +1844,7 @@ function tcKey(e){if(e.key=="Enter"&&!e.shiftKey){e.preventDefault();tcSend()}}
 function tcIns(e){const t=$id("tcta");if(!t)return;const s=t.selectionStart||t.value.length;t.value=t.value.slice(0,s)+e+t.value.slice(t.selectionEnd||s);t.focus();t.selectionStart=t.selectionEnd=s+e.length}
 function tcSend(){const t=$id("tcta");if(!t||!TC.cur)return;const text=t.value.trim();if(!text)return;
  const p={pid:"p"+Date.now()+Math.random().toString(36).slice(2,6),conv:TC.cur,text,sel:TC.sel||null,re:TC.reply?TC.reply.id:null,reName:TC.reply?TC.reply.name:"",reTxt:TC.reply?String(TC.reply.text).slice(0,80):"",at:new Date().toISOString(),failed:false,err:""};
- t.value="";t.style.height="auto";TC.reply=null;TC.sel=null;TC.stick=true;TC.act=Date.now();TC.pend.push(p);tcPaintReply();tcPaintMsgs();tcQueue(p)}
+ t.value="";t.style.height="auto";TC.reply=null;TC.sel=null;TC.stick=true;TC.act=Date.now();TC.qt=0;TC.pend.push(p);tcPaintReply();tcPaintMsgs();tcQueue(p)}
 function tcQueue(p){TC.sq=TC.sq.then(()=>tcDo(p)).catch(()=>{})}
 async function tcDo(p){const r=await tcApi("send",{conv:p.conv,text:p.text,sel:p.sel||undefined,re:p.re||undefined});
  if(r.error){p.failed=true;p.err=r.error;if(TC.cur==p.conv){TC.stick=true;tcPaintMsgs()}return}
