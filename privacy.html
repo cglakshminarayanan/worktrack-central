@@ -17,36 +17,64 @@ h1{margin:0 0 4px}h2{margin:26px 0 6px;font-size:18px}p,li{color:var(--ink)}.mut
 <main>
 <div class="card">
 <h1>WorkTrack Privacy Policy</h1>
-<p class="mut">Last updated: 14 November 2026</p>
+<p class="mut">Last updated: 16 December 2026</p>
 
-<p>WorkTrack is a practice management web app for chartered accountancy firms. This page explains what information the app handles, including when a firm connects its Google Drive.</p>
+<p>WorkTrack is a practice management web app for chartered accountancy firms. This page explains what information the app handles, where it is kept, who can see it, and what the app does and does not do with it. It covers the firm that registers (the “firm”), the people the firm adds (“employees”), and the information the firm records about its own clients.</p>
+
+<h2>Who is responsible for the information</h2>
+<p>The firm decides what it records in WorkTrack and who inside the firm may see it. The person who registered the firm, normally the Managing Partner, controls access rights through <b>Users &amp; Roles</b>. We operate the software that stores and shows the information on the firm’s behalf.</p>
 
 <h2>Information we handle</h2>
 <ul>
-<li><b>Account details:</b> name, email address and password (stored as a secure hash by our authentication provider, Supabase).</li>
-<li><b>Firm details:</b> firm name and address, working hours and days, office location and geofence, reporting hierarchy, and employee names, designations and access levels.</li>
-<li><b>Work records:</b> tasks, timesheets, invoices and similar records that the firm creates in the app.</li>
+<li><b>Account details:</b> name, email address and password (the password is stored only as a secure hash by our authentication provider, Supabase). If a person turns on two-step sign-in, the authenticator-app details are handled by the same provider.</li>
+<li><b>Firm details:</b> firm name, registration number and address, working days and hours (including different hours on different days), office location and geofence, financial-year setting, reporting hierarchy, and each employee’s name, designation and access rights.</li>
+<li><b>Work and attendance records:</b> attendance entries and the place type recorded with them, work-from-home requests, leave, holidays, tasks, time spent, end-of-day summaries, and Team Chat messages and polls.</li>
+<li><b>Client records the firm enters:</b> client names, PAN, GSTIN, TAN, CIN or LLPIN and similar registration numbers, addresses (address, country and state or UT), contact persons and WhatsApp numbers, directors or partners, the compliances that apply, and due dates derived from them.</li>
+<li><b>Payroll and tax records:</b> salary set-up, monthly payroll, payslips, bank details given for salary, provident-fund, ESI and gratuity set-up, and the income declarations employees give for TDS. These files are encrypted on our server before they are written to the firm’s Drive.</li>
+<li><b>Billing information:</b> if the Managing Partner connects Zoho Books, invoice information from that Zoho organisation is shown against tasks; invoices can also be entered by hand.</li>
+<li><b>Activity Log:</b> a record of who changed what and when, including client onboarding and changes (the client’s name, PAN where entered, and which detail was changed).</li>
+<li><b>Preferences:</b> your light or dark theme (kept on your device) and the order of your menus (kept on your device and with your sign-in account so it follows you).</li>
 </ul>
+
+<h2>Location</h2>
+<p>When an employee marks attendance, the app may ask the browser for the device’s location to check it against the firm’s office or a client’s pinned place (the geofence). The location is used for that check and for the place type recorded with the attendance entry. Work-from-home sessions are recorded as such. You can refuse the browser’s location request, but attendance that needs a location check may then not be accepted.</p>
 
 <h2>Google Drive access</h2>
 <p>If the person who registered the firm (normally the Managing Partner) chooses to connect Google Drive, WorkTrack requests only the <code>drive.file</code> permission. With this permission the app can see and change <b>only the folders and files that WorkTrack itself creates</b>. It cannot open or list any other file in that Google account.</p>
-<p>WorkTrack uses this access to create a firm folder and store the firm's documents, records and backups in it. Other employees do not need to sign in with Google or share their own Drive.</p>
-<p>The authorisation token that lets WorkTrack reach the folder is encrypted and kept on our server. It is never sent to a web browser.</p>
+<p>WorkTrack uses this access to create a firm folder and store the firm’s records and backups in it, for example client records, tasks, leave, holidays, payroll, tax declarations and chat. Other employees do not need to sign in with Google or share their own Drive. The authorisation token that lets WorkTrack reach the folder is encrypted and kept on our server. It is never sent to a web browser.</p>
 
 <h2>How we use Google data</h2>
-<p>Information received from Google APIs is used only to provide and improve the features the firm has asked for, namely storing and retrieving its own files in its own Drive folder. We do not sell this data, use it for advertising, or share it with anyone except as needed to run the service. No person reads this data except as required for security, to comply with law, or with the firm's consent. WorkTrack's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+<p>Information received from Google APIs is used only to provide the features the firm has asked for, namely storing and retrieving its own files in its own Drive folder. We do not sell this data, use it for advertising, or share it with anyone except as needed to run the service. No person reads this data except as required for security, to comply with law, or with the firm’s consent. WorkTrack’s use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+
+<h2>Zoho Books</h2>
+<p>If the Managing Partner connects Zoho Books, WorkTrack receives authorisation from Zoho to read the invoice information that the app shows, and keeps the authorisation token encrypted on our server. The connection can be removed from within WorkTrack or from the Zoho account. Information received from Zoho is used only for the firm’s own billing view.</p>
+
+<h2>WhatsApp and e-mail</h2>
+<p>WorkTrack never sends WhatsApp messages by itself. When a person presses a WhatsApp button (for example to remind a client of a due date), the app opens a ready message in that person’s own WhatsApp, and the person chooses whether to send it. Invitations to new employees are sent by e-mail to the address the firm enters.</p>
+
+<h2>Utilities</h2>
+<p>The Utilities menu is intended for everyday file tasks such as working on PDFs or converting data to Excel. When these tools are switched on, files you add are processed only inside your own browser. They are not uploaded to WorkTrack or to any other server, and neither the files you add nor the results are kept after you leave that menu. At present the menu shows tiles only.</p>
 
 <h2>Where information is stored</h2>
-<p>Account and firm registry information is stored in a Supabase database. Documents, backups and records that a firm saves to Drive are stored in that firm's own Google Drive.</p>
+<p>Account and firm registry information, the hierarchy, access rights and similar settings are stored in a Supabase database, and our server functions run on the same provider. Records that a firm saves to Drive are stored in that firm’s own Google Drive. The web pages are served by our web host.</p>
+
+<h2>Who can see what</h2>
+<p>Access to firm data is limited to signed-in members of that firm. What each person sees depends on the access rights set in Users &amp; Roles and on the firm hierarchy, for example people usually see the clients and records they are responsible for and those of their subordinates. Payroll, tax declarations and bank details are limited to the Managing Partner and to people the Managing Partner has authorised, and each employee can always open their own payslip. The Activity Log is limited in the same way.</p>
+
+<h2>Cookies and device storage</h2>
+<p>WorkTrack uses your browser’s local storage to keep you signed in, to remember your theme and menu order, and to keep an unfinished firm registration so you can continue it. We do not use advertising or tracking cookies.</p>
 
 <h2>Disconnecting and deleting</h2>
-<p>The Managing Partner can disconnect Google Drive at any time from Settings, which revokes WorkTrack's access with Google. Access can also be removed at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Files already in Drive stay in that account until the owner deletes them. To have account or firm records removed from our database, contact us at the address below.</p>
+<p>The Managing Partner can disconnect Google Drive at any time from Settings, which revokes WorkTrack’s access with Google. Access can also be removed at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Files already in Drive stay in that account until the owner deletes them. The person who registered the firm can delete the firm from Settings; this permanently deletes the firm, every employee login and all of the firm’s data held by WorkTrack, and it cannot be undone. Employees cannot delete their own accounts. For other requests to correct or remove information, contact us at the address below.</p>
 
 <h2>Security</h2>
-<p>Access to firm data is limited to signed-in members of that firm, and sensitive settings can be changed only by the Managing Partner. No system is perfectly secure, but we use encryption in transit and server-side controls to protect information.</p>
+<p>We use encryption in transit, encryption of payroll and tax files and of stored authorisation tokens, optional two-step sign-in with an authenticator app, and server-side checks of every request against the signed-in person’s role. No system is perfectly secure, and the firm is responsible for choosing strong passwords and for who it gives access to.</p>
+
+<h2>Children</h2>
+<p>WorkTrack is a business tool for firms and their staff and is not directed at children.</p>
 
 <h2>Changes</h2>
-<p>We may update this policy and will change the date above when we do.</p>
+<p>We may update this policy as the app changes and will change the date above when we do.</p>
 
 <h2>Contact</h2>
 <p>Questions or requests: <a href="mailto:cgln.socialmedia@gmail.com">cgln.socialmedia@gmail.com</a></p>
