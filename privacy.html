@@ -17,7 +17,7 @@ h1{margin:0 0 4px}h2{margin:26px 0 6px;font-size:18px}p,li{color:var(--ink)}.mut
 <main>
 <div class="card">
 <h1>WorkTrack Privacy Policy</h1>
-<p class="mut">Last updated: 16 December 2026</p>
+<p class="mut">Last updated: 17 December 2026</p>
 
 <p>WorkTrack is a practice management web app for chartered accountancy firms. This page explains what information the app handles, where it is kept, who can see it, and what the app does and does not do with it. It covers the firm that registers (the “firm”), the people the firm adds (“employees”), and the information the firm records about its own clients.</p>
 
@@ -32,6 +32,7 @@ h1{margin:0 0 4px}h2{margin:26px 0 6px;font-size:18px}p,li{color:var(--ink)}.mut
 <li><b>Client records the firm enters:</b> client names, PAN, GSTIN, TAN, CIN or LLPIN and similar registration numbers, addresses (address, country and state or UT), contact persons and WhatsApp numbers, directors or partners, the compliances that apply, and due dates derived from them.</li>
 <li><b>Payroll and tax records:</b> salary set-up, monthly payroll, payslips, bank details given for salary, provident-fund, ESI and gratuity set-up, and the income declarations employees give for TDS. These files are encrypted on our server before they are written to the firm’s Drive.</li>
 <li><b>Billing information:</b> if the Managing Partner connects Zoho Books, invoice information from that Zoho organisation is shown against tasks; invoices can also be entered by hand.</li>
+<li><b>Access rights and requests:</b> who may do what in the firm (set in Users &amp; Roles), and any request for permission a person makes, with the date, the reason if given, who decided and the result.</li>
 <li><b>Activity Log:</b> a record of who changed what and when, including client onboarding and changes (the client’s name, PAN where entered, and which detail was changed).</li>
 <li><b>Preferences:</b> your light or dark theme (kept on your device) and the order of your menus (kept on your device and with your sign-in account so it follows you).</li>
 </ul>
@@ -45,18 +46,22 @@ h1{margin:0 0 4px}h2{margin:26px 0 6px;font-size:18px}p,li{color:var(--ink)}.mut
 
 <h2>How we use Google data</h2>
 <p>Information received from Google APIs is used only to provide the features the firm has asked for, namely storing and retrieving its own files in its own Drive folder. We do not sell this data, use it for advertising, or share it with anyone except as needed to run the service. No person reads this data except as required for security, to comply with law, or with the firm’s consent. WorkTrack’s use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
+<p class="mut"><b>Please also read Google’s own pages.</b> This section describes only what WorkTrack does with the Drive permission it is given. How Google handles your account and your files is governed by Google’s <a href="https://policies.google.com/privacy">Privacy Policy</a> and <a href="https://policies.google.com/terms">Terms of Service</a>. You can review or remove what WorkTrack can access at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. We do not speak for Google.</p>
 
 <h2>Zoho Books</h2>
-<p>If the Managing Partner connects Zoho Books, WorkTrack receives authorisation from Zoho to read the invoice information that the app shows, and keeps the authorisation token encrypted on our server. The connection can be removed from within WorkTrack or from the Zoho account. Information received from Zoho is used only for the firm’s own billing view.</p>
+<p>If the Managing Partner connects Zoho Books, WorkTrack receives authorisation from Zoho to read the invoice information that the app shows, and keeps the authorisation it needs on our server so the connection keeps working. The connection can be removed from within WorkTrack or from the Zoho account. Information received from Zoho is used only for the firm’s own billing view.</p>
+<p class="mut"><b>Please also read Zoho’s own pages.</b> This section describes only what WorkTrack does. How Zoho handles your account and your data is governed by Zoho’s policies, for example its <a href="https://www.zoho.com/privacy.html">privacy policy</a>, and by the terms and permissions shown when you connect. We do not speak for Zoho.</p>
 
 <h2>WhatsApp and e-mail</h2>
 <p>WorkTrack never sends WhatsApp messages by itself. When a person presses a WhatsApp button (for example to remind a client of a due date), the app opens a ready message in that person’s own WhatsApp, and the person chooses whether to send it. Invitations to new employees are sent by e-mail to the address the firm enters.</p>
+<p class="mut"><b>Please also read WhatsApp’s own pages.</b> Once a message is opened in WhatsApp, what happens to it is governed by WhatsApp’s <a href="https://www.whatsapp.com/legal/privacy-policy">privacy policy</a>, not by WorkTrack.</p>
 
 <h2>Utilities</h2>
 <p>The Utilities menu is intended for everyday file tasks such as working on PDFs or converting data to Excel. When these tools are switched on, files you add are processed only inside your own browser. They are not uploaded to WorkTrack or to any other server, and neither the files you add nor the results are kept after you leave that menu. At present the menu shows tiles only.</p>
 
 <h2>Where information is stored</h2>
 <p>Account and firm registry information, the hierarchy, access rights and similar settings are stored in a Supabase database, and our server functions run on the same provider. Records that a firm saves to Drive are stored in that firm’s own Google Drive. The web pages are served by our web host.</p>
+<p class="mut"><b>Please also read our providers’ pages.</b> The database, sign-in and server functions are provided by Supabase; see its <a href="https://supabase.com/privacy">privacy policy</a>. Authenticator apps used for two-step sign-in are made by other companies; please read the policy of the app you choose. We do not speak for these providers.</p>
 
 <h2>Who can see what</h2>
 <p>Access to firm data is limited to signed-in members of that firm. What each person sees depends on the access rights set in Users &amp; Roles and on the firm hierarchy, for example people usually see the clients and records they are responsible for and those of their subordinates. Payroll, tax declarations and bank details are limited to the Managing Partner and to people the Managing Partner has authorised, and each employee can always open their own payslip. The Activity Log is limited in the same way.</p>
